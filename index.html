@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ética para Vivir Mejor | Blog Académico – Módulo 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #1D9E75;
+    --verde-oscuro: #085041;
+    --verde-claro: #E1F5EE;
+    --azul: #378ADD;
+    --azul-claro: #E6F1FB;
+    --morado: #534AB7;
+    --morado-claro: #EEEDFE;
+    --coral: #D85A30;
+    --coral-claro: #FAECE7;
+    --ambar: #BA7517;
+    --ambar-claro: #FAEEDA;
+    --gris: #2C2C2A;
+    --gris-medio: #5F5E5A;
+    --gris-claro: #F1EFE8;
+    --blanco: #FFFFFF;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: #f8f6f0;
+    color: var(--gris);
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--verde-oscuro);
+    color: #fff;
+    padding: 80px 40px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(29,158,117,0.15);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(29,158,117,0.4);
+    color: #9FE1CB;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 em {
+    color: #9FE1CB;
+    font-style: italic;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+    max-width: 640px;
+    margin: 0 auto 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-meta span {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+  }
+  .hero-meta strong { color: #9FE1CB; }
+
+  /* NAV */
+  nav {
+    background: #fff;
+    border-bottom: 1px solid #e0ddd5;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 40px;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav ul::-webkit-scrollbar { display: none; }
+  nav a {
+    display: block;
+    padding: 14px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gris-medio);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  nav a:hover { color: var(--verde); border-color: var(--verde); }
+
+  /* LAYOUT */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* INTRO */
+  .intro-section {
+    background: #fff;
+    padding: 60px 40px;
+    text-align: center;
+  }
+  .intro-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 16px;
+  }
+  .intro-section p {
+    max-width: 700px;
+    margin: 0 auto;
+    font-size: 1.05rem;
+    color: var(--gris-medio);
+  }
+
+  /* SUBTEMAS GRID */
+  .subtemas-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0;
+    border-top: 1px solid #e0ddd5;
+    border-left: 1px solid #e0ddd5;
+  }
+  .subtema-chip {
+    background: #fff;
+    border-right: 1px solid #e0ddd5;
+    border-bottom: 1px solid #e0ddd5;
+    padding: 20px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .subtema-chip:hover { background: var(--verde-claro); }
+  .subtema-chip .num {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--verde);
+    display: block;
+    margin-bottom: 6px;
+  }
+  .subtema-chip p {
+    font-size: 12px;
+    color: var(--gris-medio);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* SECTION SEPARADOR */
+  .section-sep {
+    padding: 70px 0 0;
+  }
+
+  /* CARD SUBTEMA */
+  .subtema-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 60px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  .subtema-header {
+    padding: 36px 40px 28px;
+    border-bottom: 1px solid #f0ede6;
+  }
+  .subtema-header .tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 12px;
+  }
+  .subtema-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    line-height: 1.25;
+    margin-bottom: 12px;
+  }
+  .subtema-header p {
+    font-size: 1rem;
+    color: var(--gris-medio);
+    max-width: 680px;
+  }
+  .subtema-body { padding: 36px 40px; }
+  .subtema-body h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gris);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .subtema-body p {
+    font-size: 1rem;
+    color: var(--gris-medio);
+    margin-bottom: 20px;
+    line-height: 1.75;
+  }
+
+  /* COLORES POR SUBTEMA */
+  .t1 .subtema-header .tag { background: var(--azul-claro); color: #185FA5; }
+  .t1 .subtema-header h2 { color: #0C447C; }
+  .t2 .subtema-header .tag { background: var(--verde-claro); color: var(--verde-oscuro); }
+  .t2 .subtema-header h2 { color: var(--verde-oscuro); }
+  .t3 .subtema-header .tag { background: var(--morado-claro); color: var(--morado); }
+  .t3 .subtema-header h2 { color: #3C3489; }
+  .t4 .subtema-header .tag { background: var(--coral-claro); color: #993C1D; }
+  .t4 .subtema-header h2 { color: #712B13; }
+  .t5 .subtema-header .tag { background: var(--ambar-claro); color: var(--ambar); }
+  .t5 .subtema-header h2 { color: #633806; }
+
+  /* CITA APA */
+  .apa-block {
+    background: #f8f6f0;
+    border-left: 3px solid var(--verde);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 16px 0 24px;
+    font-size: 0.9rem;
+    color: var(--gris-medio);
+    font-style: italic;
+  }
+
+  /* RECURSOS */
+  .recursos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 20px 0 28px;
+  }
+  .recurso-item {
+    background: #f8f6f0;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .recurso-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .recurso-item h4 { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+  .recurso-item p { font-size: 0.83rem; color: var(--gris-medio); }
+  .recurso-item a { color: var(--azul); font-size: 0.82rem; }
+
+  /* VIDEO EMBED */
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    margin: 20px 0;
+    background: #111;
+  }
+  .video-wrapper iframe {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+  .video-label {
+    font-size: 0.85rem;
+    color: var(--gris-medio);
+    text-align: center;
+    margin-top: -10px;
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  /* EJEMPLO */
+  .ejemplo-box {
+    background: linear-gradient(135deg, var(--verde-claro) 0%, #fff 100%);
+    border: 1px solid #9FE1CB;
+    border-radius: 12px;
+    padding: 20px 22px;
+    margin: 20px 0;
+  }
+  .ejemplo-box .ej-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--verde-oscuro);
+    margin-bottom: 8px;
+  }
+  .ejemplo-box p { font-size: 0.95rem; color: var(--gris); margin: 0; }
+
+  /* JUSTIFICACION */
+  .justif-section {
+    background: var(--verde-oscuro);
+    color: #fff;
+    padding: 60px 40px;
+  }
+  .justif-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #9FE1CB;
+    margin-bottom: 32px;
+  }
+  .justif-item {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    align-items: flex-start;
+  }
+  .justif-num {
+    width: 40px; height: 40px;
+    background: rgba(159,225,203,0.2);
+    border: 1px solid rgba(159,225,203,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #9FE1CB;
+    flex-shrink: 0;
+  }
+  .justif-item p { color: rgba(255,255,255,0.85); font-size: 0.97rem; }
+  .justif-item strong { color: #9FE1CB; }
+
+  /* CONCLUSIONES */
+  .concl-section {
+    background: #fff;
+    padding: 60px 40px;
+  }
+  .concl-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--verde-oscuro);
+    margin-bottom: 24px;
+  }
+  .concl-section p {
+    font-size: 1rem;
+    color: var(--gris-medio);
+    margin-bottom: 18px;
+    line-height: 1.8;
+    max-width: 760px;
+  }
+
+  /* REFLEXION */
+  .reflexion-section {
+    background: var(--morado-claro);
+    padding: 60px 40px;
+  }
+  .reflexion-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: #3C3489;
+    margin-bottom: 24px;
+  }
+  .reflexion-section p {
+    font-size: 1rem;
+    color: #534AB7;
+    margin-bottom: 18px;
+    line-height: 1.8;
+    max-width: 760px;
+  }
+  .reflexion-quote {
+    background: #fff;
+    border-left: 4px solid var(--morado);
+    border-radius: 0 12px 12px 0;
+    padding: 20px 24px;
+    margin: 28px 0;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #3C3489;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--gris);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 13px;
+  }
+  footer strong { color: #9FE1CB; }
+
+  /* IMAGEN */
+  .img-full {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+  }
+  .img-caption {
+    font-size: 0.8rem;
+    color: var(--gris-medio);
+    text-align: center;
+    padding: 8px;
+    background: #f0ede6;
+    font-style: italic;
+  }
+
+  /* TABS RECURSOS */
+  .divider { border: none; border-top: 1px solid #e0ddd5; margin: 28px 0; }
+
+  @media(max-width: 700px) {
+    .subtemas-grid { grid-template-columns: repeat(3, 1fr); }
+    .hero { padding: 50px 20px 40px; }
+    .subtema-body, .subtema-header { padding: 24px 20px; }
+    .justif-section, .concl-section, .reflexion-section { padding: 40px 20px; }
+    nav { padding: 0 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-tag">Blog Académico · Ética · Módulo 3</div>
+  <h1>Ética para <em>Vivir Mejor</em><br>en el Siglo XXI</h1>
+  <p>Un recorrido por los cinco subtemas esenciales del Módulo 3: derechos humanos, ciudadanía global, convivencia, interculturalidad y desarrollo sustentable.</p>
+  <div class="hero-meta">
+    <span>📚 <strong>5 subtemas</strong> esenciales</span>
+    <span>🔗 <strong>Múltiples recursos</strong> por tema</span>
+    <span>🌱 <strong>Evidencia 3 – Parte 2</strong></span>
+  </div>
+</header>
+
+<!-- NAVEGACIÓN -->
+<nav>
+  <div class="container">
+    <ul>
+      <li><a href="#t1">1. Derechos Humanos</a></li>
+      <li><a href="#t2">2. Carta de la Tierra</a></li>
+      <li><a href="#t3">3. Ciudadanía Global</a></li>
+      <li><a href="#t4">4. Entendimiento Intercultural</a></li>
+      <li><a href="#t5">5. Desarrollo Sustentable</a></li>
+      <li><a href="#justif">Justificación</a></li>
+      <li><a href="#conclusiones">Conclusiones</a></li>
+      <li><a href="#reflexion">Reflexión</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- INTRODUCCIÓN -->
+<div class="intro-section">
+  <div class="container">
+    <h2>¿Por qué estos cinco subtemas?</h2>
+    <p>El Módulo 3 nos invita a reflexionar sobre cómo vivir éticamente en un mundo interconectado. Los cinco subtemas seleccionados articulan un hilo conductor que va desde los marcos normativos universales, pasando por la responsabilidad ciudadana y la convivencia intercultural, hasta la proyección del desarrollo sustentable como imperativo ético para las generaciones presentes y futuras.</p>
+  </div>
+</div>
+
+<!-- CHIPS DE NAVEGACIÓN -->
+<div class="container" style="padding: 0;">
+  <div class="subtemas-grid">
+    <a href="#t1" class="subtema-chip" style="text-decoration:none">
+      <span class="num">01</span>
+      <p>Derechos Humanos</p>
+    </a>
+    <a href="#t2" class="subtema-chip" style="text-decoration:none">
+      <span class="num">02</span>
+      <p>Carta de la Tierra</p>
+    </a>
+    <a href="#t3" class="subtema-chip" style="text-decoration:none">
+      <span class="num">03</span>
+      <p>Ciudadanía Global</p>
+    </a>
+    <a href="#t4" class="subtema-chip" style="text-decoration:none">
+      <span class="num">04</span>
+      <p>Interculturalidad</p>
+    </a>
+    <a href="#t5" class="subtema-chip" style="text-decoration:none">
+      <span class="num">05</span>
+      <p>Desarrollo Sustentable</p>
+    </a>
+  </div>
+</div>
+
+<!-- ===== SUBTEMA 1: DERECHOS HUMANOS ===== -->
+<div class="section-sep container" id="t1">
+  <div class="subtema-card t1">
+    <div class="subtema-header">
+      <span class="tag">Tema 11.1 · Códigos de Alcance Universal</span>
+      <h2>Declaración Universal de los Derechos Humanos</h2>
+      <p>El documento fundacional que estableció los 30 derechos humanos básicos e inviolables, adoptado por la ONU el 10 de diciembre de 1948 en París, como ideal común para todos los pueblos del mundo.</p>
+    </div>
+    <div class="subtema-body">
+
+      <!-- VIDEO -->
+      <h3>🎬 Recurso audiovisual</h3>
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/aXwmuKLKkZ8" title="Declaración Universal de Derechos Humanos" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-label">Declaración Universal de Derechos Humanos — Los 30 artículos explicados en español</p>
+
+      <!-- CONTENIDO -->
+      <h3>🌐 ¿Qué es la DUDH?</h3>
+      <p>La Declaración Universal de los Derechos Humanos (DUDH) es un documento que marca un hito en la historia de la humanidad. Elaborada por representantes de todas las regiones del mundo con distintos antecedentes jurídicos y culturales, fue proclamada por la Asamblea General de las Naciones Unidas mediante la Resolución 217 A (III). Ha sido traducida a más de 500 idiomas y ha inspirado más de setenta tratados internacionales de derechos humanos. Sus 30 artículos recogen principios como la igualdad, la libertad, la prohibición de la tortura, el derecho a la educación, la libertad de expresión y el derecho a la vida.</p>
+
+      <p>Artículo 1: <em>"Todos los seres humanos nacen libres e iguales en dignidad y derechos y, dotados como están de razón y conciencia, deben comportarse fraternalmente los unos con los otros."</em> Este enunciado resume el espíritu de todo el documento: dignidad universal e interdependencia entre las personas.</p>
+
+      <div class="apa-block">
+        Organización de las Naciones Unidas. (1948). <em>Declaración Universal de los Derechos Humanos.</em> Asamblea General, Resolución 217 A (III). https://www.un.org/es/about-us/universal-declaration-of-human-rights
+      </div>
+      <div class="apa-block">
+        Wikipedia. (2025). <em>Declaración Universal de los Derechos Humanos.</em> https://es.wikipedia.org/wiki/Declaraci%C3%B3n_Universal_de_los_Derechos_Humanos
+      </div>
+      <div class="apa-block">
+        Amnistía Internacional. (2024). <em>Los 30 derechos de la Declaración Universal de Derechos Humanos resumidos.</em> https://www.es.amnesty.org/en-que-estamos/reportajes/30-principales-derechos-humanos/
+      </div>
+
+      <hr class="divider">
+      <h3>📌 Recursos complementarios</h3>
+      <div class="recursos-grid">
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#E6F1FB;color:#185FA5;">🌐</div>
+          <div>
+            <h4>Sitio Oficial ONU</h4>
+            <p>Texto completo de los 30 artículos y materiales educativos.</p>
+            <a href="https://www.un.org/es/about-us/universal-declaration-of-human-rights" target="_blank">Visitar →</a>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#E1F5EE;color:#085041;">📄</div>
+          <div>
+            <h4>OHCHR – 30 artículos</h4>
+            <p>Oficina de la ONU con descripciones detalladas artículo por artículo.</p>
+            <a href="https://www.ohchr.org/es/press-releases/2018/11/30-articles-30-articles-universal-declaration-human-rights" target="_blank">Visitar →</a>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#FCEBEB;color:#A32D2D;">🎮</div>
+          <div>
+            <h4>Juego interactivo DUDH</h4>
+            <p>Ahorcado educativo sobre conceptos básicos de Derechos Humanos.</p>
+            <a href="https://mobbyt.com/videojuego/educativo/?Id=60351" target="_blank">Jugar en Mobbyt →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGEN -->
+      <img class="img-full" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Eleanor_Roosevelt_and_Human_Rights_Declaration.jpg/1200px-Eleanor_Roosevelt_and_Human_Rights_Declaration.jpg" alt="Eleanor Roosevelt con la Declaración Universal de Derechos Humanos" style="border-radius:10px; margin-bottom:6px;">
+      <p class="img-caption">Eleanor Roosevelt, presidenta del comité redactor, sostiene la DUDH en 1948 — uno de los documentos más influyentes de la historia.</p>
+
+      <div class="ejemplo-box">
+        <div class="ej-label">✏️ Ejemplo de aplicación</div>
+        <p>En México, el Artículo 1 de la Constitución recoge el principio de igualdad y no discriminación, directamente inspirado en la DUDH. En el ámbito laboral, esto se traduce en políticas de igualdad de oportunidades, protocolos contra el acoso y contratos sin cláusulas discriminatorias por género, edad o condición de salud.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUBTEMA 2: CARTA DE LA TIERRA ===== -->
+<div class="container" id="t2">
+  <div class="subtema-card t2">
+    <div class="subtema-header">
+      <span class="tag">Tema 11.2 · Códigos de Alcance Universal</span>
+      <h2>La Carta de la Tierra: Ética Planetaria Compartida</h2>
+      <p>Declaración de principios éticos fundamentales para construir una sociedad global justa, sostenible y pacífica en el siglo XXI, organizada en cuatro ejes: respeto a la vida, integridad ecológica, justicia social y democracia.</p>
+    </div>
+    <div class="subtema-body">
+
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/Mn5_hA4pnT8" title="Carta de la Tierra" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-label">La Carta de la Tierra: Transforma la conciencia en acción — principios y valores</p>
+
+      <h3>🌍 Principios fundamentales</h3>
+      <p>La Carta de la Tierra fue concebida como un marco ético de referencia universal, similar en su espíritu a la DUDH pero enfocada en la relación de la humanidad con el planeta. Sus 16 principios se organizan en cuatro ejes: (I) Respeto y cuidado de la comunidad de vida, (II) Integridad ecológica, (III) Justicia social y económica, y (IV) Democracia, no violencia y paz. La misión central es promover la transición a estilos de vida sostenibles fundados en el respeto a toda forma de vida, la diversidad cultural y la responsabilidad compartida.</p>
+
+      <p>Un principio clave es reconocer que "todos los seres son interdependientes y que toda forma de vida tiene valor para los seres humanos". Esto implica un cambio profundo de paradigma: pasar de una relación extractiva con la naturaleza a una de cuidado y corresponsabilidad.</p>
+
+      <div class="apa-block">
+        Carta de la Tierra Internacional. (2000). <em>La Carta de la Tierra: Valores y principios para un futuro sostenible.</em> https://earthcharter.org
+      </div>
+      <div class="apa-block">
+        Wikipedia. (2025). <em>Carta de la Tierra.</em> https://es.wikipedia.org/wiki/Carta_de_la_Tierra
+      </div>
+      <div class="apa-block">
+        Gobierno de México – SEMARNAT. (2007). <em>La Carta de la Tierra México.</em> https://biblioteca.semarnat.gob.mx
+      </div>
+
+      <hr class="divider">
+      <h3>📌 Recursos complementarios</h3>
+      <div class="recursos-grid">
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#E1F5EE;color:#085041;">🌱</div>
+          <div>
+            <h4>Sitio oficial Carta de la Tierra</h4>
+            <p>Principios completos, historia y materiales educativos.</p>
+            <a href="https://earthcharter.org/read-the-earth-charter/" target="_blank">earthcharter.org →</a>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#E1F5EE;color:#085041;">📚</div>
+          <div>
+            <h4>Biblioteca de recursos UNESCO/CENEAM</h4>
+            <p>Recursos educativos para educación formal y no formal.</p>
+            <a href="https://www.miteco.gob.es/es/ceneam/recursos/pag-web/materiales-educativos/carta_tierra.html" target="_blank">Ver recursos →</a>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#FAEEDA;color:#633806;">🎯</div>
+          <div>
+            <h4>Actividad lúdica: video Carta de la Tierra México</h4>
+            <p>Video explicativo producido por el afiliado en México — principios aplicados.</p>
+            <a href="https://www.youtube.com/watch?v=dgna4ZTVvh0" target="_blank">Ver en YouTube →</a>
+          </div>
+        </div>
+      </div>
+
+      <img class="img-full" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Earth_Eastern_Hemisphere.jpg/600px-Earth_Eastern_Hemisphere.jpg" alt="La Tierra desde el espacio" style="border-radius:10px; margin-bottom:6px; height:220px; object-fit:cover; width:100%;">
+      <p class="img-caption">La Carta de la Tierra nos invita a ver el planeta como una comunidad de vida interdependiente.</p>
+
+      <div class="ejemplo-box">
+        <div class="ej-label">✏️ Ejemplo de aplicación</div>
+        <p>En el ámbito universitario, una empresa que adopta la Carta de la Tierra como código de conducta implementa políticas de reducción de residuos, compra responsable de materiales, reportes de sostenibilidad y cultura organizacional basada en el respeto a los derechos laborales y ambientales — convirtiendo los principios éticos en acciones concretas.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUBTEMA 3: CIUDADANÍA GLOBAL ===== -->
+<div class="container" id="t3">
+  <div class="subtema-card t3">
+    <div class="subtema-header">
+      <span class="tag">Tema 12.3 · Ciudadanía en el Siglo XXI</span>
+      <h2>Ciudadanía Global e Impacto de los Avances Tecnológicos</h2>
+      <p>La ciudadanía global reconceptualiza el vínculo entre individuos y comunidades más allá del Estado-nación. La tecnología amplifica tanto las posibilidades de participación cívica como los riesgos de exclusión digital y desinformación.</p>
+    </div>
+    <div class="subtema-body">
+
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/qBy4eiQ3J3c" title="Ciudadanía digital y ética" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-label">Ciudadanía digital: la tecnología como aliada — ser ciudadano digital responsable</p>
+
+      <h3>🔗 Ciudadanía digital y responsabilidad ética</h3>
+      <p>En la era digital, ser ciudadano implica mucho más que ejercer derechos en un territorio. La ciudadanía digital requiere participar de manera activa, ética y responsable en la sociedad digital, usando la tecnología conscientemente y adoptando comportamientos que promuevan entornos digitales saludables. Frente a la desinformación, el ciberacoso, el uso no ético de la inteligencia artificial y las brechas de acceso tecnológico, la formación ética ciudadana resulta indispensable.</p>
+
+      <p>En América Latina, el acceso desigual a las tecnologías sigue siendo un desafío central: sin acceso, no es posible construir una ciudadanía digital inclusiva, lo que marginaliza y excluye a millones de personas. Por ello, la ciudadanía global en el siglo XXI debe incorporar tanto la dimensión tecnológica como la dimensión ética y de derechos.</p>
+
+      <div class="apa-block">
+        UDAX Universidad. (2023). <em>El valor de la formación ética y ciudadana en el siglo XXI.</em> Revista Digital Experiencia UDAX. https://udax.edu.mx
+      </div>
+      <div class="apa-block">
+        Impacto TIC. (2025). <em>Ciudadanía digital: derechos y responsabilidades en línea.</em> https://impactotic.co
+      </div>
+      <div class="apa-block">
+        SciELO. (2015). <em>Educación para una ciudadanía global y aprendizaje intercultural.</em> https://scielo.conicyt.cl
+      </div>
+
+      <hr class="divider">
+      <h3>📌 Recursos complementarios</h3>
+      <div class="recursos-grid">
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#EEEDFE;color:#534AB7;">💡</div>
+          <div>
+            <h4>UNESCO – Ciudadanía Global</h4>
+            <p>Marco de competencias para la educación de ciudadanos globales.</p>
+            <a href="https://www.unesco.org/es/global-citizenship-education" target="_blank">Ver →</a>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#EEEDFE;color:#534AB7;">📱</div>
+          <div>
+            <h4>Ciudadanía Digital — FORMTIC México</h4>
+            <p>Guía práctica sobre ética y derechos en el entorno digital.</p>
+            <a href="https://formticmx.com/ciudadania-digital-navegando-de-forma-etica/" target="_blank">Ver →</a>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#EEEDFE;color:#534AB7;">🎲</div>
+          <div>
+            <h4>Video: La ciudadanía digital riesgos y oportunidades</h4>
+            <p>Análisis educativo sobre riesgos éticos en el entorno digital.</p>
+            <a href="https://www.youtube.com/watch?v=7L2xdReZysQ" target="_blank">Ver en YouTube →</a>
+          </div>
+        </div>
+      </div>
+
+      <img class="img-full" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80" alt="Tecnología y ciudadanía global" style="border-radius:10px; margin-bottom:6px;">
+      <p class="img-caption">La tecnología conecta al mundo, pero también exige nuevas responsabilidades éticas.</p>
+
+      <div class="ejemplo-box">
+        <div class="ej-label">✏️ Ejemplo de aplicación</div>
+        <p>Un profesional que verifica la información antes de compartirla en redes sociales, evita el uso de IA para crear contenido engañoso y respeta la privacidad de sus contactos digitales está ejerciendo activamente la ciudadanía digital ética. A nivel comunitario, las organizaciones que promueven la alfabetización digital en zonas de baja conectividad trabajan por una ciudadanía global más inclusiva.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUBTEMA 4: ENTENDIMIENTO INTERCULTURAL ===== -->
+<div class="container" id="t4">
+  <div class="subtema-card t4">
+    <div class="subtema-header">
+      <span class="tag">Tema 14 · Entendimiento Intercultural</span>
+      <h2>Empatía, Escucha y Rasgos Éticos del Entendimiento Intercultural</h2>
+      <p>El entendimiento intercultural requiere empatía activa, escucha profunda y disposición a reconocer que no existe una única verdad cultural. En un mundo diverso, estos rasgos éticos son condición para la convivencia pacífica y la superación de la exclusión.</p>
+    </div>
+    <div class="subtema-body">
+
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/oH70AfEAkmU" title="Interculturalidad y empatía" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-label">Interculturalidad: Puedes ser más del 100% — TEDx sobre identidad y diversidad cultural</p>
+
+      <h3>🤝 Rasgos éticos del encuentro intercultural</h3>
+      <p>Para que las relaciones interculturales sean positivas se requieren condiciones fundamentales: respeto (trato con dignidad y escucha respetuosa), diálogo horizontal (interacción en pie de igualdad, sin paternalismos), comprensión mutua y empatía (ponerse en los zapatos del otro), y empoderamiento (construcción de relaciones de "ganar-ganar"). Los obstáculos más frecuentes son el etnocentrismo, los prejuicios culturales y las desigualdades estructurales que perpetúan la exclusión.</p>
+
+      <p>La empatía intercultural va más allá de la empatía general: implica sensibilidad cultural activa, conciencia de los propios sesgos y disposición genuina de suspender el juicio al relacionarse con personas de culturas distintas. Sin ella, la diversidad cultural se convierte en fuente de conflicto en lugar de enriquecimiento mutuo.</p>
+
+      <div class="apa-block">
+        GlobalEquitas. (2024). <em>La interculturalidad y sus beneficios.</em> https://globalequitas.es
+      </div>
+      <div class="apa-block">
+        Nueva Escuela Mexicana Digital – SEP. (2024). <em>La interculturalidad en mis espacios de convivencia.</em> https://nuevaescuelamexicana.sep.gob.mx
+      </div>
+      <div class="apa-block">
+        HAIRES Consulting. (2025). <em>¿Qué es la empatía intercultural?</em> https://hairesconsulting.com
+      </div>
+
+      <hr class="divider">
+      <h3>📌 Recursos complementarios</h3>
+      <div class="recursos-grid">
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#FAECE7;color:#993C1D;">🎭</div>
+          <div>
+            <h4>ABC de la Interculturalidad – Gob. México</h4>
+            <p>Guía oficial sobre competencias interculturales para México.</p>
+            <a href="https://www.gob.mx/cms/uploads/attachment/file/269056/ABC_digital.pdf" target="_blank">Descargar PDF →</a>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#FAECE7;color:#993C1D;">🧩</div>
+          <div>
+            <h4>Video: Solidaridad y empatía intercultural</h4>
+            <p>SEP Telesecundaria — Formación cívica y ética sobre convivencia.</p>
+            <a href="https://www.youtube.com/watch?v=MAjD46Utcds" target="_blank">Ver en YouTube →</a>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#FAECE7;color:#993C1D;">📊</div>
+          <div>
+            <h4>Redalyc – Interculturalidad educativa</h4>
+            <p>Artículo académico sobre reconocimiento del otro en convivencia escolar.</p>
+            <a href="https://www.redalyc.org/journal/712/71266664009/html/" target="_blank">Leer →</a>
+          </div>
+        </div>
+      </div>
+
+      <img class="img-full" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80" alt="Diversidad cultural y convivencia" style="border-radius:10px; margin-bottom:6px;">
+      <p class="img-caption">La diversidad cultural es una riqueza cuando se construye desde el respeto y la empatía activa.</p>
+
+      <div class="ejemplo-box">
+        <div class="ej-label">✏️ Ejemplo de aplicación</div>
+        <p>En un equipo de trabajo multicultural, practicar la escucha activa — permitir que cada integrante exprese su perspectiva sin interrupciones, formular preguntas abiertas y reformular lo escuchado — crea un ambiente donde la diversidad cultural se convierte en ventaja competitiva y se reducen los malentendidos. La empatía intercultural no es innata: se aprende y se practica.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SUBTEMA 5: DESARROLLO SUSTENTABLE ===== -->
+<div class="container" id="t5">
+  <div class="subtema-card t5">
+    <div class="subtema-header">
+      <span class="tag">Tema 15 · Desarrollo Sustentable y Futuro</span>
+      <h2>Ética Planetaria y el Nuevo Imperativo Categórico</h2>
+      <p>El desarrollo sustentable ya no es solo una meta técnica o económica: es un imperativo ético. Inspirado en Kant, el "nuevo imperativo categórico" nos pregunta si nuestras acciones presentes pueden convertirse en principio universal para las generaciones futuras.</p>
+    </div>
+    <div class="subtema-body">
+
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/FHORvj2sAiY" title="Objetivos de Desarrollo Sostenible ODS" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-label">Objetivos de Desarrollo Sostenible (ODS): qué son y cómo alcanzarlos — UNESCO animación</p>
+
+      <h3>🌿 El imperativo ético de la sostenibilidad</h3>
+      <p>Immanuel Kant formuló el imperativo categórico como principio moral universal: "Obra solo según aquella máxima que puedas querer que se convierta en ley universal." Aplicado al desarrollo sustentable, la pregunta es: ¿puede el estilo de vida actual — de consumo masivo, generación de residuos y sobreexplotación de recursos — ser una ley universal válida para todas las generaciones? La respuesta es evidente: no puede. Por tanto, la insostenibilidad ambiental constituye en sí misma una violación del imperativo categórico kantiano.</p>
+
+      <p>La ética planetaria implica asumir la responsabilidad de las consecuencias de nuestros actos sobre el planeta y sobre quienes habitarán el mundo en el futuro. Esto conecta el proyecto de vida personal con la responsabilidad colectiva: nuestras decisiones cotidianas de consumo, movilidad, alimentación y trabajo tienen impacto global y generacional.</p>
+
+      <div class="apa-block">
+        Universidad de los Andes. (s.f.). <em>Ética kantiana más allá de lo humano: sostenibilidad y el imperativo categórico.</em> Repositorio UNIANDES. https://repositorio.uniandes.edu.co
+      </div>
+      <div class="apa-block">
+        Ciencia UANL. (2016). <em>Desarrollo sustentable con ética.</em> https://cienciauanl.uanl.mx/?p=5128
+      </div>
+      <div class="apa-block">
+        Wikipedia. (2025). <em>Ética kantiana.</em> https://es.wikipedia.org/wiki/%C3%89tica_kantiana
+      </div>
+
+      <hr class="divider">
+      <h3>📌 Recursos complementarios</h3>
+      <div class="recursos-grid">
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#FAEEDA;color:#633806;">🎯</div>
+          <div>
+            <h4>ODS – Plataforma oficial ONU</h4>
+            <p>Los 17 Objetivos de Desarrollo Sostenible y sus metas al 2030.</p>
+            <a href="https://www.un.org/sustainabledevelopment/es/objetivos-de-desarrollo-sostenible/" target="_blank">Explorar →</a>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#FAEEDA;color:#633806;">📖</div>
+          <div>
+            <h4>Ética kantiana – Wikipedia en español</h4>
+            <p>Explicación académica del imperativo categórico y su aplicación ética.</p>
+            <a href="https://es.wikipedia.org/wiki/%C3%89tica_kantiana" target="_blank">Leer →</a>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <div class="recurso-icon" style="background:#FAEEDA;color:#633806;">🎮</div>
+          <div>
+            <h4>Calculadora de Huella Ecológica</h4>
+            <p>Herramienta interactiva para conocer tu impacto ambiental personal.</p>
+            <a href="https://www.footprintcalculator.org/home/es" target="_blank">Calcular →</a>
+          </div>
+        </div>
+      </div>
+
+      <img class="img-full" src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1200&q=80" alt="Naturaleza y desarrollo sustentable" style="border-radius:10px; margin-bottom:6px;">
+      <p class="img-caption">Vivir éticamente implica reconocer nuestra responsabilidad con el planeta y las generaciones futuras.</p>
+
+      <div class="ejemplo-box">
+        <div class="ej-label">✏️ Ejemplo de aplicación</div>
+        <p>Un proyecto de vida alineado con la ética planetaria incluye decisiones concretas: optar por transporte público o movilidad activa, reducir el consumo de carne, elegir productos con menor huella ambiental, participar en iniciativas de reciclaje y exigir a las empresas e instituciones políticas de responsabilidad ambiental. El nuevo imperativo categórico nos dice: actúa como si cada decisión tuya fuera a convertirse en norma para toda la humanidad presente y futura.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== JUSTIFICACIÓN ===== -->
+<section class="justif-section" id="justif">
+  <div class="container">
+    <h2>¿Por qué estos cinco subtemas son esenciales para el aprendizaje significativo del Módulo 3?</h2>
+    <div class="justif-item">
+      <div class="justif-num">1</div>
+      <p><strong>Declaración Universal de los Derechos Humanos:</strong> Es el marco normativo más influyente de la historia moderna. Sin comprender sus fundamentos, resulta imposible analizar cualquier problema ético contemporáneo con rigor. Constituye el punto de partida obligatorio para entender la dignidad humana como valor universal, base de toda ética ciudadana.</p>
+    </div>
+    <div class="justif-item">
+      <div class="justif-num">2</div>
+      <p><strong>Carta de la Tierra:</strong> Amplía el horizonte ético de los derechos humanos hacia la responsabilidad con el planeta. En un contexto de crisis ambiental global, comprender que la ética no se limita a las relaciones entre personas sino también a nuestra relación con la naturaleza resulta fundamental para el aprendizaje significativo del módulo.</p>
+    </div>
+    <div class="justif-item">
+      <div class="justif-num">3</div>
+      <p><strong>Ciudadanía Global y Tecnología:</strong> El siglo XXI ha transformado el concepto de ciudadanía. La tecnología crea nuevas formas de participación cívica, pero también nuevos riesgos éticos. Este subtema es esencial porque conecta la teoría ética con la realidad cotidiana de los estudiantes, que son ciudadanos digitales activos.</p>
+    </div>
+    <div class="justif-item">
+      <div class="justif-num">4</div>
+      <p><strong>Entendimiento Intercultural:</strong> En un mundo multicultural y globalizado, la empatía y la escucha son competencias éticas imprescindibles. Este subtema promueve el desarrollo de habilidades prácticas para la convivencia, superando el etnocentrismo y construyendo comunidades más inclusivas y justas.</p>
+    </div>
+    <div class="justif-item">
+      <div class="justif-num">5</div>
+      <p><strong>Desarrollo Sustentable y el Nuevo Imperativo Categórico:</strong> Vincular la ética clásica kantiana con los desafíos del presente — el cambio climático, la crisis de recursos, el consumo irresponsable — produce el aprendizaje más significativo: comprender que la ética no es abstracta, sino que guía nuestras decisiones más concretas y cotidianas con impacto en el futuro de la humanidad.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONCLUSIONES ===== -->
+<section class="concl-section" id="conclusiones">
+  <div class="container">
+    <h2>Conclusiones del Módulo 3</h2>
+    <p>El recorrido por los temas del Módulo 3 confirma que la ética no es un conjunto de normas abstractas y distantes, sino el tejido invisible que sostiene toda convivencia humana digna. Los cinco subtemas seleccionados demuestran que vivir éticamente requiere tanto comprensión teórica como práctica cotidiana: desde conocer los 30 artículos de la DUDH hasta elegir conscientemente qué consumimos o cómo nos comportamos en redes sociales.</p>
+    <p>La Declaración Universal de los Derechos Humanos y la Carta de la Tierra nos ofrecen marcos normativos complementarios: el primero centrado en la dignidad entre personas, el segundo en la responsabilidad hacia toda la comunidad de vida. Juntos, conforman la base de lo que podríamos llamar una ética integral del siglo XXI.</p>
+    <p>La ciudadanía global nos recuerda que nuestras acciones tienen alcance más allá de las fronteras nacionales, especialmente en la era digital. Las redes sociales, la inteligencia artificial y la economía global hacen que cada elección individual tenga repercusiones colectivas. La ciudadanía ética exige pensamiento crítico, verificación de información y uso responsable de la tecnología.</p>
+    <p>El entendimiento intercultural, sustentado en la empatía y la escucha activa, es la competencia que permite transformar la diversidad en riqueza colectiva. En un país como México, con enorme riqueza multicultural, desarrollar estas capacidades es condición para construir comunidades más justas e inclusivas.</p>
+    <p>Finalmente, el nuevo imperativo categórico — actúa de tal modo que tu acción pueda convertirse en principio universal para todas las generaciones — nos devuelve a la esencia de la ética: el reconocimiento de que nuestras decisiones presentes configuran el mundo que habitarán quienes aún no han nacido. La ética planetaria no es una opción, es una obligación moral.</p>
+  </div>
+</section>
+
+<!-- ===== REFLEXIÓN ===== -->
+<section class="reflexion-section" id="reflexion">
+  <div class="container">
+    <h2>Reflexión Personal: Impacto en mi Actuar Ético y Ciudadano</h2>
+    <div class="reflexion-quote">
+      "La ética no se aprende en un libro: se construye en cada decisión, en cada relación, en cada acto de escucha y de responsabilidad compartida."
+    </div>
+    <p>Cursar esta asignatura ha representado mucho más que revisar conceptos filosóficos o documentos internacionales. Ha sido un proceso de autoconocimiento y reconfiguración de mis valores como persona, como ciudadano y como futuro profesional. Cada subtema ha funcionado como un espejo que me invita a preguntarme: ¿estoy actuando coherentemente con los principios que afirmo defender?</p>
+    <p>En el ámbito laboral, los aprendizajes del módulo tienen aplicaciones inmediatas y urgentes. La comprensión de los derechos humanos me obliga a ser un agente activo en la promoción de ambientes de trabajo libres de discriminación, acoso y exclusión. La ciudadanía digital me invita a usar las herramientas tecnológicas con responsabilidad: compartir solo información verificada, respetar la privacidad de colegas y clientes, y denunciar prácticas tecnológicas no éticas en mi entorno.</p>
+    <p>En el ámbito personal, el entendimiento intercultural y la empatía se han convertido en compromisos concretos: escuchar antes de juzgar, reconocer la validez de perspectivas diferentes a la mía, y cultivar relaciones basadas en el respeto genuino. El desarrollo sustentable me ha llevado a revisar mis hábitos de consumo y a reconocer que mis elecciones cotidianas — qué compro, cómo me muevo, qué como — son decisiones éticas con impacto en el planeta.</p>
+    <p>Esta asignatura ha contribuido a formar en mí lo que podría llamarse una <em>conciencia ética activa</em>: no solo saber qué está bien o mal, sino asumir la responsabilidad de actuar en consecuencia, incluso cuando sea difícil o incómodo. La ética no es el camino más fácil, pero sí el que construye el mundo que queremos habitar.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Blog Académico — Evidencia 3, Parte 2 · <strong>Ética</strong> · Módulo 3</p>
+  <p style="margin-top:8px;">Fuentes: ONU, Amnistía Internacional, Carta de la Tierra Internacional, UNESCO, SEP México, UNIANDES, UANL</p>
+</footer>
+
+</body>
+</html>
